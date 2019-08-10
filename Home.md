@@ -15,8 +15,9 @@
 
 ![回路図](https://github.com/kuninet/KZ80-TMS9918A/blob/master/image/KZ80-TMS9918A.jpg)
 
-* この基板は、[参考URL]((https://github.com/jblang/TMS9918A))の回路図を参考にSBC8080バスへTMS9918AビデオLSIを接続するものです。メモリーは32kBSRAMを使用しています。(16kB分しか使ってません)
+* この基板は、[参考URL](https://github.com/jblang/TMS9918A)の回路図を参考にSBC8080バスへTMS9918AビデオLSIを接続するものです。メモリーは32kBSRAMを使用しています。(16kB分しか使ってません)
 * TMS9918AからDRAMを駆動するためのRAS/CAS信号を74HCT04→74HCT574を使ってアドレスデータとして揃えてSRAMを駆動しています。
+* コンポジットビデオ出力段の回路は[参考URL](https://github.com/jblang/TMS9918A)の回路を参考にエミッタフォロワ回路となっています。ビデオ信号のバイアスを調整したい場合はR4の抵抗値で調整ください。1kΩ〜1.5kΩぐらいが丁度よいと思われます。
 * I/Oアドレスは$00,$08...のように$08単位に設定可能としています。MSX1とI/Oアドレスを合わせる場合は$98に設定がオススメ。
 
 ## 部品表
@@ -46,10 +47,12 @@
 |JP1|ピンヘッダ1x3|1||
 |L1|BL01RN1A1D2など|1|フェライトビーズ|
 |Q1|2SC1815|1|NPNトランジスター|
+|Y1|10.738635MHz水晶|1||
 
 ## 部品組付け等にあたっての注意
 
-* 
+* TMS9918Aのクロックとして使用する10.738635MHz水晶振動子はデータシートによると±0.005%の精度を要求されるため正確にこの値のものを使用してください。
+* TMS9918Aと直接接続する74HCT04(インバーター)、74HCT574(オクタル・D-FF)はHCTタイプがおすすめです。
 
 ## ジャンパ設定(短絡)方法
 
@@ -77,6 +80,24 @@
 |$18|7-8|
 
 ## ソフトウェア
+
+* 本ボードの動作確認で使用するソフトウェアは、参考URLとして挙げている[J.B. Langston氏のgithubにあるサンプル](https://github.com/jblang/TMS9918A/tree/master/examples)プログラムのI/Oアドレスを変更して再アセンブリ/コンパイルして使用するのが良いと思います。以下のプログラムが稼働することを確認しました。
+    * [ascii.asm](https://github.com/jblang/TMS9918A/blob/master/examples/ascii.asm)
+        * 濃青背景に白字でASCIIキャラクタ一覧が表示されます。
+        * スタートアドレスを $4200や$8200等に変更 `org $8000`
+        * [tms.asm](https://github.com/jblang/TMS9918A/blob/master/examples/tms.asm)の以下のI/Oアドレスを変更。元ソースはコレコビジョンに合わせているようです。
+            * `tmsram:         equ $be                 ; TMS9918A VRAM port`
+            * `tmsreg:         equ $bf                 ; TMS9918A register port`
+ 
+    * [mandel.asm](https://github.com/jblang/TMS9918A/blob/master/examples/mandel.asm)
+        * カラードットでマンデルブロ集合図形が表示されます。
+        * ソース移植のポイントはascii.asmといっしょです。
+* [J.B. Langston氏のgithubのサンプルのREADME](https://github.com/jblang/TMS9918A/blob/master/examples/README.md)に出ているとおり、Z80用のアランブラは[pasmo](http://pasmo.speccy.org/)を使用するのがおすすめです。
+    * アセンブリコマンドの実例は以下になります。
+        * 例) `$ pasmo --hex ascii.asm ascii.hex`
+    * インテルHex形式のファイルが出力されますので、機械語モニターのロードコマンド等を使用してマイコンへ送信してください。
+    * 実行例
+        * 
 
 ## 参考URL
 * https://github.com/jblang/TMS9918A
