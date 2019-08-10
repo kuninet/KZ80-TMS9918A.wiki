@@ -88,10 +88,17 @@
         * [tms.asm](https://github.com/jblang/TMS9918A/blob/master/examples/tms.asm)の以下のI/Oアドレスを変更。元ソースはコレコビジョンに合わせているようです。
             * `tmsram:         equ $be                 ; TMS9918A VRAM port`
             * `tmsreg:         equ $bf                 ; TMS9918A register port`
- 
+
+        * 実行結果サンプル画像
+            * ![イメージ1](img/ascii.png)
+
     * [mandel.asm](https://github.com/jblang/TMS9918A/blob/master/examples/mandel.asm)
         * カラードットでマンデルブロ集合図形が表示されます。
         * ソース移植のポイントはascii.asmといっしょです。
+        * 実行結果サンプル画像
+            * ![イメージ1](img/mandel.png)
+
+
 * [J.B. Langston氏のgithubのサンプルのREADME](https://github.com/jblang/TMS9918A/blob/master/examples/README.md)に出ているとおり、Z80用のアランブラは[pasmo](http://pasmo.speccy.org/)を使用するのがおすすめです。
     * アセンブリコマンドの実例は以下になります。
         * 例) `$ pasmo --hex ascii.asm ascii.hex`
