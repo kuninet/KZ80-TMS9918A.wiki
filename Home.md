@@ -15,6 +15,7 @@
 
 ![回路図](https://github.com/kuninet/KZ80-TMS9918A/blob/master/image/KZ80-TMS9918A.jpg)
 
+* PDF版回路図は[こちら](https://github.com/kuninet/KZ80-TMS9918A/blob/master/image/KZ80-TMS9918A.pdf)です。
 * この基板は、[参考URL](https://github.com/jblang/TMS9918A)の回路図を参考にSBC8080バスへTMS9918AビデオLSIを接続するものです。メモリーは32kBSRAMを使用しています。(16kB分しか使ってません)
 * TMS9918AからDRAMを駆動するためのRAS/CAS信号を74HCT04→74HCT574を使ってアドレスデータとして揃えてSRAMを駆動しています。
 * コンポジットビデオ出力段の回路は[参考URL](https://github.com/jblang/TMS9918A)の回路を参考にエミッタフォロワ回路となっています。ビデオ信号のバイアスを調整したい場合はR4の抵抗値で調整ください。1kΩ〜1.5kΩぐらいが丁度よいと思われます。
