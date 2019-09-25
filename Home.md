@@ -11,6 +11,8 @@
 * KiCADデータ、基板製造データは以下にあります。
     * https://github.com/kuninet/KZ80-TMS9918A/tree/master/KiCAD
 
+![基盤写真](ims/KZ80-TMS9918A.jpg)
+
 ## 回路図&回路
 
 ![回路図](https://github.com/kuninet/KZ80-TMS9918A/blob/master/image/KZ80-TMS9918A.jpg)
